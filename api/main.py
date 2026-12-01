@@ -62,6 +62,12 @@ class _${class_name}State extends State<{class_name}> {{
   }}
   
   @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {{
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('{variable_name}', {variable_name}));
+  }}
+  
+  @override
   Widget build(BuildContext context) {{
     return TextField({variable_name}: {variable_name});
   }}
