@@ -7,11 +7,13 @@ function App() {
   const [generatedCode, setGeneratedCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const handleGenerate = async () => {
     setLoading(true);
     setError('');
     setGeneratedCode('');
+    setCopied(false);
     try {
       const response = await fetch('/generate', {
         method: 'POST',
@@ -25,6 +27,33 @@ function App() {
       setError(e.message || 'Failed to generate code');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    if (!generatedCode) return;
+    try {
+      await navigator.clipboard.writeText(generatedCode);
+      setCopied(true);
+      // Reset after 2 seconds
+      const timer = setTimeout(() => setCopied(false), 2000);
+      return () => clearTimeout(timer);
+    } catch (err) {
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = generatedCode;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        setError('Failed to copy code');
+      }
+      document.body.removeChild(textarea);
+      setError('Failed to copy code');
+      setCopied(false);
     }
   };
 
@@ -73,6 +102,22 @@ function App() {
           <pre style={{ background: #0f0f0f, color: #c9d1d9, padding: 1rem, borderRadius: 4, overflowX: 'auto', fontFamily: 'monospace', fontSize: 0.85rem }}>
             {generatedCode}
           </pre>
+          {copied && (
+            <div style={{ background: #d1fae5, color: #055a00, padding: 0.5rem, marginTop: 0.5rem, borderRadius: 4, fontSize: 0.8rem, textAlign: 'center' }}>
+              Code copied to clipboard!
+            </div>
+          )}
+          {!copied && (
+            <button
+              onClick={handleCopy}
+              style={{
+                marginTop: 0.5rem, padding: 0.5rem 1rem, background: #10b981, color: white,
+                border: none, borderRadius: 4, cursor: 'pointer', fontSize: 0.85rem
+              }}
+            >
+              Copy code
+            </button>
+          )}
         </div>
       )}
     </div>
