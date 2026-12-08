@@ -69,7 +69,7 @@ class _${class_name}State extends State<{class_name}> {{
   
   @override
   Widget build(BuildContext context) {{
-    return TextField({variable_name}: {variable_name});
+    return TextField(controller: {variable_name});
   }}
 }}
 '''
