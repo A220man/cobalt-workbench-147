@@ -34,8 +34,15 @@ async def generate(request: Request):
     data = await request.json()
     class_name = data.get("class_name", "")
     variable_name = data.get("variable_name", "")
+    initial_text = data.get("initial_text")  # optional, may be None
 
     _validate_identifiers(class_name, variable_name)
+
+    # Build the initState assignment for the controller
+    if initial_text is not None:
+        init_assignment = f"    {variable_name} = TextEditingController(text: '{initial_text}');"
+    else:
+        init_assignment = f"    {variable_name} = TextEditingController();"
 
     # Generate Dart code
     code = f'''import 'package:flutter/material.dart';
@@ -52,7 +59,7 @@ class _${class_name}State extends State<{class_name}> {{
   @override
   void initState() {{
     super.initState();
-    {variable_name} = TextEditingController();
+    {init_assignment}
   }}
   
   @override
