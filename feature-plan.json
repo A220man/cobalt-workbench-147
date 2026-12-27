@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "current_feature": "add-ui-mockup",
+  "current_feature": "continue-implementation",
   "features": [
     {
       "id": "continue-implementation",
       "title": "Continue implementation and resolve known failures",
       "status": "done",
       "acceptance": [
-        "Run checks, fix failures, and implement the next planned feature"
+        "Run checks, fix failures, and implement the next planned feature",
+        "read_only parameter generates readOnly: true/false in TextField"
       ],
       "implementation": [
         "api/main.py",

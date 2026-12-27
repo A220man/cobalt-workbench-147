@@ -42,3 +42,17 @@ def test_generate_without_initial_text():
     assert "class MyWidget" in data["generated_code"]
     assert "TextEditingController();" in data["generated_code"]
     assert "TextEditingController(text:" not in data["generated_code"]
+
+def test_generate_with_read_only():
+    """Test that read_only parameter makes the TextField read-only."""
+    response = client.post("/generate", json={
+        "class_name": "MyWidget",
+        "variable_name": "controller",
+        "read_only": True
+    })
+    assert response.status_code == 200
+    data = response.json()
+    assert "generated_code" in data
+    assert "class MyWidget" in data["generated_code"]
+    assert "readOnly: true" in data["generated_code"]
+    assert "readOnly: false" not in data["generated_code"]
