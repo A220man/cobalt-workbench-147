@@ -35,6 +35,7 @@ async def generate(request: Request):
     class_name = data.get("class_name", "")
     variable_name = data.get("variable_name", "")
     initial_text = data.get("initial_text")  # optional, may be None
+    read_only = data.get("read_only", False)  # optional boolean, default False
 
     _validate_identifiers(class_name, variable_name)
 
@@ -44,9 +45,12 @@ async def generate(request: Request):
     else:
         init_assignment = f"    {variable_name} = TextEditingController();"
 
+    # Dart boolean literal: lowercase true/false
+    read_only_dart = "true" if read_only else "false"
+
     # Generate Dart code
     code = f'''import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter services.dart';
 
 class {class_name} extends StatefulWidget {{
   @override
@@ -76,7 +80,7 @@ class _${class_name}State extends State<{class_name}> {{
   
   @override
   Widget build(BuildContext context) {{
-    return TextField(controller: {variable_name});
+    return TextField(controller: {variable_name}, readOnly: {read_only_dart});
   }}
 }}
 '''

@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-add-ui-mockup
+continue-implementation
 
 ## Roadmap
 
@@ -14,6 +14,7 @@ Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+- read_only parameter generates readOnly: true/false in TextField
 
 Implementation: `api/main.py`, `tests/test_generator.py`
 
